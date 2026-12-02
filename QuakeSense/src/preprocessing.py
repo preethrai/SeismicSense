@@ -1,7 +1,6 @@
 import numpy as np
 
-from .config import TARGET_SAMPLE_RATE, WARMUP_SECONDS
-
+from .config import TARGET_SAMPLE_RATE, WARMUP_SECONDS, WINDOW_SECONDS
 
 def buffer_based_normalize(
     full_signal,

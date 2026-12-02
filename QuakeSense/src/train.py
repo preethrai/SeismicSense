@@ -2,6 +2,7 @@ import copy
 import numpy as np
 import pandas as pd
 import torch
+import torch.nn as nn
 from torch.utils.data import DataLoader
 from sklearn.metrics import classification_report, f1_score
 
@@ -173,8 +174,8 @@ unique_events = (
     meta_df["event_id"]
     .dropna()
     .unique()
+    .to_numpy(copy=True)
 )
-
 np.random.seed(42)
 np.random.shuffle(unique_events)
 
@@ -198,7 +199,7 @@ test_events = set(
 
 negative_indices = meta_df[
     meta_df["event_id"].isna()
-].index.values
+].index.to_numpy(copy=True)
 
 np.random.seed(42)
 np.random.shuffle(negative_indices)
