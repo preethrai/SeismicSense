@@ -1,0 +1,14 @@
+NaN counts per meta column:
+label           0
+event_id      500
+station         0
+start_time      0
+magnitude     500
+  (event_id / magnitude are NaN for noise windows by design)
+
+Windows with NaN/inf in any array : 0
+Duplicate event_ids (positives)   : 0
+Flat windows (no variation)       : 0
+Padded/gappy windows (>=10% zeros): 0
+Skipped events: pass --catalog-n <catalog size> (see generate_dataset log 'positive i/N' lines)
+Windows removed in total          : 0

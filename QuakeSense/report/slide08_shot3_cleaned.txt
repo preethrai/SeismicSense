@@ -1,0 +1,4 @@
+Final N = 1000
+Earthquake = 500
+Noise      = 500
+(shape X_raw after cleaning: (1000, 1200))

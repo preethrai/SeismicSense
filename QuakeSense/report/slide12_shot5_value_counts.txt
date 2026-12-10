@@ -1,0 +1,8 @@
+label.value_counts():
+label
+1    500
+0    500
+
+station.value_counts():
+station
+LRL    1000

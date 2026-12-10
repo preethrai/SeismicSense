@@ -1,0 +1,9 @@
+Final N = 1000
+Positive (earthquake) = 500
+Negative (noise)      = 500
+
+Count per station (and label):
+label    earthquake  noise  total
+station                          
+LRL             500    500   1000
+total           500    500   1000

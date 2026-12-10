@@ -1,0 +1,33 @@
+--- CRNN TEST classification report (per 1 s frame) ---
+              precision    recall  f1-score   support
+
+    no event       0.91      0.89      0.90      5250
+       event       0.85      0.88      0.86      3750
+
+    accuracy                           0.88      9000
+   macro avg       0.88      0.88      0.88      9000
+weighted avg       0.89      0.88      0.88      9000
+
+--- CRNN detection (test set) ---
+Detected: 149 / 150   Missed: 1
+Detection rate: 99.33%
+Mean latency: 0.52 s   Median latency: 0.00 s
+False-alarm rate on noise windows: 80.00%
+
+--- Best STA/LTA (picked by VALIDATION F1 from the grid search) ---
+STA = 2 s   LTA = 20 s   threshold = 2.5
+VALIDATION: F1 0.392 | recall 0.274 | detection rate 97.14% | latency 5.51 s | false-positive rate 51.43%
+TEST (same config, same test windows as the CRNN): F1 0.402 | recall 0.281 | detection rate 98.00% | latency 5.27 s | false-positive rate 60.67%
+
+--- Top 10 of sta_lta_validation_grid_search.csv ---
+ sta  lta  threshold       f1  precision   recall  detection_rate  mean_latency  false_positive_sample_rate
+ 2.0 20.0        2.5 0.392462   0.693198 0.273714        0.971429      5.514706                    0.514286
+ 1.5 20.0        2.5 0.383471   0.692537 0.265143        0.985714      5.478261                    0.542857
+ 2.0 20.0        3.0 0.370119   0.719472 0.249143        0.971429      5.632353                    0.471429
+ 1.0 20.0        2.5 0.366303   0.687107 0.249714        0.985714      5.376812                    0.614286
+ 2.0 15.0        2.5 0.363022   0.694669 0.245714        1.000000      5.614286                    0.514286
+ 1.5 20.0        3.0 0.354506   0.712069 0.236000        0.971429      5.544118                    0.457143
+ 1.5 15.0        2.5 0.350533   0.690756 0.234857        1.000000      5.542857                    0.514286
+ 2.0 20.0        3.5 0.348168   0.736162 0.228000        0.971429      5.735294                    0.457143
+ 0.5 20.0        2.5 0.346939   0.677741 0.233143        0.985714      5.275362                    0.642857
+ 1.5 20.0        3.5 0.339755   0.726592 0.221714        0.971429      5.617647                    0.428571

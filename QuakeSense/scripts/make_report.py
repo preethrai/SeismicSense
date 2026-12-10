@@ -99,6 +99,8 @@ ap.add_argument("--catalog-n", type=int, default=None,
 ap.add_argument("--sample", type=int, default=None,
                 help="dataset index of the test earthquake to show in Plot 6 "
                      "(default: the one with median CRNN latency)")
+ap.add_argument("--retrain", action="store_true",
+                help="re-run src/train.py even if crnn_test_results.npz already exists")
 args = ap.parse_args()
 
 X_raw = np.load(f"{args.prefix}_X_raw.npy")
@@ -270,10 +272,26 @@ save_fig(fig, "plot5_magnitude_hist_large.png")
 # Model results (need train.py output + STA/LTA grid search)
 # ----------------------------------------------------------------------------
 res_path, grid_path = "crnn_test_results.npz", "sta_lta_validation_grid_search.csv"
-if not (os.path.exists(res_path) and os.path.exists(grid_path)):
-    print(f"\n[!] {res_path} and/or {grid_path} missing - run train_crnn / tune_sta_lta "
-          f"(with the extra save lines in train.py) and re-run for slides 14-18.")
-    raise SystemExit(0)
+
+# If the results files are not here yet, produce them by running the repo's own
+# src/train.py and src/sta_lta.py (nothing in the repo is edited or re-implemented).
+if args.retrain or not os.path.exists(res_path) or not os.path.exists(grid_path):
+    import runpy
+    import sys
+    sys.path.insert(0, os.getcwd())
+    if not os.path.exists("src/train.py"):
+        raise SystemExit("Run this from the QuakeSense repo root (src/train.py not found), "
+                         f"or place {res_path} and {grid_path} next to this script.")
+    if args.retrain or not os.path.exists(res_path):
+        header("Running src/train.py to get CRNN test predictions (this trains the model)")
+        import torch
+        ns = runpy.run_path("src/train.py", init_globals={"nn": torch.nn})  # nn: train.py forgets this import
+        np.savez(res_path, y_pred_proba=ns["y_pred_proba"], y_test=ns["y_test"],
+                 test_sample_ids=ns["test_sample_ids"], frame_times=ns["frame_times"])
+        print(f"saved {res_path}")
+    if not os.path.exists(grid_path):
+        header("Running src/sta_lta.py grid search")
+        runpy.run_path("src/sta_lta.py")
 
 res = np.load(res_path)
 y_proba, y_test = res["y_pred_proba"], res["y_test"]
